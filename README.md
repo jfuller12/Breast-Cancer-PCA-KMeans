@@ -1,4 +1,4 @@
-Exploring Patterns in Breast Tumor Samples Using PCA and K-Means Clustering
+#Exploring Patterns in Breast Tumor Samples Using PCA and K-Means Clustering
 
 Unsupervised learning on the Breast Cancer Wisconsin (Diagnostic) dataset: PCA and K-means clustering of breast tumor samples, with the clusters compared to benign/malignant diagnoses afterward. Individual course project.
 
