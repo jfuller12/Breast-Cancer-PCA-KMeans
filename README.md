@@ -1,19 +1,17 @@
-#Exploring Patterns in Breast Tumor Samples Using PCA and K-Means Clustering
+# Exploring Patterns in Breast Tumor Samples Using PCA and K-Means Clustering
 
 Unsupervised learning on the Breast Cancer Wisconsin (Diagnostic) dataset: PCA and K-means clustering of breast tumor samples, with the clusters compared to benign/malignant diagnoses afterward. Individual course project.
 
 Important: This is an educational, exploratory analysis. It is not a medical diagnostic tool and must not be used for clinical decisions.
 
-Project overview
-
+## Project overview
 This project explores whether breast tumor samples can be grouped using measured cell-nucleus characteristics, without giving the known diagnosis labels to the clustering algorithm.
 
 Research question: Do the nuclear measurements alone contain structure that groups the samples, when the known diagnosis is not given to the clustering algorithm?
 
 The analysis applies principal component analysis (PCA) and K-means clustering. After clustering, the groups are compared with the known benign and malignant diagnoses using the Adjusted Rand Index (ARI) and a cluster-by-diagnosis table.
 
-Dataset
-
+## Dataset
 The project uses the Breast Cancer Wisconsin (Diagnostic) dataset from the UCI Machine Learning Repository.
 
 Samples: 569
@@ -24,23 +22,22 @@ Features: measurements describing cell-nucleus radius, texture, perimeter, area,
 
 These are image-derived nuclear measurements, not FASTQ reads, gene-expression counts, or sequencing data. The notebook loads the dataset with sklearn.datasets.load_breast_cancer().
 
-Analysis workflow
-Load the dataset and inspect its dimensions, data types, descriptive statistics, and missing values.
-Separate the 30 numerical features from the diagnosis labels.
-Standardize the numerical features with StandardScaler.
-Fit PCA to the standardized feature matrix and calculate explained variance.
-Use the first 10 principal components (PCs) as the primary clustering feature space. The first two PCs are used for 2D visualization only.
-Fit K-means for K = 2, 3, 4, and 5.
-Select K using the silhouette score, and report inertia as an additional measure. Diagnosis agreement is not used to select K.
-Run a sensitivity analysis using 2, 5, 10, and 30 PCs (30 PCs is equivalent to the full standardized feature space).
-Compare cluster assignments across PC counts using ARI.
-After selecting the model and K, compare the primary clusters with the diagnosis labels using ARI and a cross-tabulation.
-Keeping diagnosis labels separate
+## Analysis workflow
+1. Load the dataset and inspect its dimensions, data types, descriptive statistics, and missing values.
+2. Separate the 30 numerical features from the diagnosis labels.
+3. Standardize the numerical features with StandardScaler.
+4. Fit PCA to the standardized feature matrix and calculate explained variance.
+5. Use the first 10 principal components (PCs) as the primary clustering feature space. The first two PCs are used for 2D visualization only.
+6. Fit K-means for K = 2, 3, 4, and 5.
+7. Select K using the silhouette score, and report inertia as an additional measure. Diagnosis agreement is not used to select K.
+8. Run a sensitivity analysis using 2, 5, 10, and 30 PCs (30 PCs is equivalent to the full standardized feature space).
+9. Compare cluster assignments across PC counts using ARI.
+10. After selecting the model and K, compare the primary clusters with the diagnosis labels using ARI and a cross-tabulation.
 
+### Keeping diagnosis labels separate
 Diagnosis labels are held aside during standardization, PCA, K-means fitting, and selection of K. They are used only for post-clustering evaluation. Cluster identifiers are arbitrary and do not inherently mean benign or malignant.
 
-Results
-
+## Results
 Results below come from the executed notebook (random_state=42).
 
 The first 2, 5, and 10 PCs explain 63.24%, 84.73%, and 95.16% of the variance, respectively.
@@ -53,22 +50,22 @@ Cluster	Benign	Malignant
 
 Figures exported by the notebook are saved in figures/.
 
-Repository contents
+## Repository contents
 File	Description
 Breast_Cancer_PCA_KMeans.ipynb	Jupyter notebook containing the full analysis
 figures/	Figures exported by the notebook
 README.md	This project overview and run guide
 ai_usage.md	Documentation of AI assistance and verification
 requirements.txt	Package versions used for the recorded run
-Software and requirements
 
+## Software and requirements
 The environment recorded for the final run was:
 
-Python 3.13.5
-NumPy 2.3.5
-pandas 2.2.3
-Matplotlib 3.10.8
-scikit-learn 1.8.0
+- Python 3.13.5
+- NumPy 2.3.5
+- pandas 2.2.3
+- Matplotlib 3.10.8
+- scikit-learn 1.8.0
 
 The pinned NumPy and scikit-learn versions require a recent Python (3.11 or newer).
 
@@ -81,14 +78,16 @@ To install the libraries without pinning versions:
 
 bash
 python -m pip install numpy pandas matplotlib scikit-learn jupyter
-How to run
-Google Colab
+
+## How to run
+### Google Colab
 Open Google Colab.
 Choose File → Upload notebook and upload the .ipynb file, or open it directly from this GitHub repository.
 Run the notebook cells from top to bottom.
 Review the generated tables, plots, and printed metrics.
 Save the executed notebook if you want to preserve the outputs.
-Jupyter
+
+### Jupyter
 Clone or download this repository.
 Install the required packages (see above).
 Start Jupyter Notebook or JupyterLab from the repository directory.
@@ -96,18 +95,18 @@ Open the project notebook and run all cells in order.
 
 The notebook uses random_state=42 and n_init=20 for K-means reproducibility.
 
-Limitations
-K-means favors clusters with roughly spherical geometry and may not represent every data structure.
-PCA is a linear dimensionality-reduction method and can omit variation when fewer components are retained.
-Silhouette scores are calculated within each feature space and should not be treated as directly comparable across different numbers of PCs.
-Silhouette scores cannot evaluate K = 1, so the analysis cannot test whether any real cluster structure exists at all.
-The dataset contains image-derived nuclear measurements, not genomic sequencing or gene-expression data.
-Agreement between clusters and diagnoses does not establish causation, clinical validity, or diagnostic performance.
-Author
+## Limitations
+- K-means favors clusters with roughly spherical geometry and may not represent every data structure.
+- PCA is a linear dimensionality-reduction method and can omit variation when fewer components are retained.
+- Silhouette scores are calculated within each feature space and should not be treated as directly comparable across different numbers of PCs.
+- Silhouette scores cannot evaluate K = 1, so the analysis cannot test whether any real cluster structure exists at all.
+- The dataset contains image-derived nuclear measurements, not genomic sequencing or gene-expression data.
+- Agreement between clusters and diagnoses does not establish causation, clinical validity, or diagnostic performance.
 
+## Author
 Jibril Fuller
 
-References
+## References
 Hubert, L., & Arabie, P. (1985). Comparing partitions. Journal of Classification, 2(1), 193–218. https://doi.org/10.1007/BF01908075
 Jolliffe, I. T., & Cadima, J. (2016). Principal component analysis: A review and recent developments. Philosophical Transactions of the Royal Society A, 374(2065), 20150202. https://doi.org/10.1098/rsta.2015.0202
 MacQueen, J. (1967). Some methods for classification and analysis of multivariate observations. In L. M. Le Cam & J. Neyman (Eds.), Proceedings of the Fifth Berkeley Symposium on Mathematical Statistics and Probability (Vol. 1, pp. 281–297). University of California Press.
